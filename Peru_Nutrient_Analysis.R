@@ -243,6 +243,8 @@ cn_rgm <- ggplot(nut_RGM, aes(x=Type, y=CN_Ratio, color=Type, group=Type))+
 
 #####plot both soil types----
 
+nutrient_plot <- nutrient[-c(5, 9, 10), ] # remove nas
+
 #significance annotations 
 RGM_sig_table$soilAge <- "rgm"
 LIA_sig_table$soilAge <- "lia"
@@ -256,7 +258,7 @@ sig_table$y <- Inf
 RGM_C_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'), mol_C=c(231.7143, 26869))
 LIA_C_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), mol_C=c(6805.8, 28181.8))
 
-both_c <- ggplot(nutrient, aes(x=Type, y=mol_C, color=Type, group=Type))+
+both_c <- ggplot(nutrient_plot, aes(x=Type, y=mol_C, color=Type, group=Type))+
   geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
   geom_point(data=RGM_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
   geom_point(data=LIA_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
@@ -322,7 +324,7 @@ both_N <- nutrient[c(1:4,6:8,11:27),] %>%
 RGM_CN_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'), CN_Ratio=c(mean(wide_RGM$CN_Ratio_control), mean(wide_RGM$CN_Ratio_latrine)))
 LIA_CN_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), CN_Ratio=c(mean(wide_LIA$CN_Ratio_control), mean(wide_LIA$CN_Ratio_latrine)))
 
-both_cn <- ggplot(nutrient, aes(x=Type, y=CN_Ratio, color=Type, group=Type))+
+both_cn <- ggplot(nutrient_plot, aes(x=Type, y=CN_Ratio, color=Type, group=Type))+
   geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
   geom_point(data=RGM_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=7, alpha=1) +
   geom_point(data=LIA_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=7, alpha=1) +
@@ -463,7 +465,7 @@ RGM_summary
 
 # plotting isotopes together sensu schmidt (2022) fig 4 ----------------------------------------------
 
-both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type))+
+both_isos <- ggplot(nutrient_plot, aes(x=d13C, y=d15N, color=Type))+
   geom_point(size=7, alpha=1) +
   scale_color_manual(values=c('cyan3','#9C6EB0'),
                      labels=c("Reference", "Latrine"))+ 
@@ -482,7 +484,7 @@ both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type))+
     legend.title = element_blank(), 
     legend.text = element_text(size = 14))
 
-both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type, shape=soilAge))+
+both_isos <- ggplot(nutrient_plot, aes(x=d13C, y=d15N, color=Type, shape=soilAge))+
   geom_point(size=7, alpha=1) +
   scale_color_manual(values=c('cyan3','#9C6EB0'),
                      labels=c("Reference", "Latrine"))+ 
@@ -503,6 +505,118 @@ both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type, shape=soilAge))+
     legend.title = element_text(face = "bold", size = 16),
     legend.text = element_text(size = 14))
 both_isos
+
+
+# pairwise isotope plots --------------------------------------------------
+#set jitter parameters
+jitter_pos <- position_jitter(width = 0.1, height = 0, seed = 1)
+iso_pairs_d13C <- ggplot(nutrient_plot, aes(x = Type, y = d13C, 
+                                  color = Type, group = Type)) +
+  # line to connect paired samples
+  geom_line(aes(group = Location),
+            position = jitter_pos,
+            color = "gray60",
+            linewidth = 0.75,
+            alpha = 0.75) +
+  
+  #  sample points
+  geom_point(position = jitter_pos, size = 3, alpha = .4) +
+  
+  geom_point(data = RGM_d13C_mean, 
+             aes(x = Type, y = d13C, color = Type), 
+             size = 7, alpha = 1) +
+  
+  geom_point(data = LIA_d13C_mean, 
+             aes(x = Type, y = d13C, color = Type), 
+             size = 7, alpha = 1) +
+  
+  stat_summary(aes(x = Type, y = d13C), 
+               geom = "errorbar", fun.data = "mean_se",
+               fun.args = list(mult = 1), size = 1, width = .4) +
+  
+  scale_color_manual(values = c('cyan3', '#9C6EB0')) +
+  theme_bw() +
+  scale_x_discrete(labels = c(
+    "control" = "Reference",
+    "latrine" = "Latrine")) +
+  labs(
+    x = NULL,
+    y = expression(bold(delta^{13}*C)),
+    tag = "(c)") +
+  facet_wrap(~soilAge, labeller = labeller(soilAge = c(
+    "rgm" = "RGM", "lia" = "LIA"))) +
+  geom_text(
+    data = subset(sig_table, variable == "d13C"),
+    aes(x = 1.5, y = Inf, label = stars),
+    inherit.aes = FALSE,
+    vjust = 1.2,
+    size = 6) +
+  theme_bw() +
+  theme +
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98))
+
+
+
+
+
+iso_pairs_d15N <- ggplot(nutrient_plot, aes(x = Type, y = d15N, 
+                                       color = Type, group = Type)) +
+  # line to connect paired samples
+  geom_line(aes(group = Location),
+            position = jitter_pos,
+            color = "gray60",
+            linewidth = 0.75,
+            alpha = 0.75) +
+  
+  #  sample points
+  geom_point(position = jitter_pos, size = 3, alpha = .4) +
+  
+  geom_point(data = RGM_d15N_mean, 
+             aes(x = Type, y = d15N, color = Type), 
+             size = 7, alpha = 1) +
+  
+  geom_point(data = LIA_d15N_mean, 
+             aes(x = Type, y = d15N, color = Type), 
+             size = 7, alpha = 1) +
+  
+  stat_summary(aes(x = Type, y = d15N), 
+               geom = "errorbar", fun.data = "mean_se",
+               fun.args = list(mult = 1), size = 1, width = .4) +
+  
+  scale_color_manual(values = c('cyan3', '#9C6EB0')) +
+  theme_bw() +
+  scale_x_discrete(labels = c(
+    "control" = "Reference",
+    "latrine" = "Latrine")) +
+  labs(
+    x = NULL,
+    y = expression(bold(delta^{15}*N)),
+    tag = "(d)") +
+  facet_wrap(~soilAge, labeller = labeller(soilAge = c(
+    "rgm" = "RGM", "lia" = "LIA"))) +
+  geom_text(
+    data = subset(sig_table, variable == "d15N"),
+    aes(x = 1.5, y = Inf, label = stars),
+    inherit.aes = FALSE,
+    vjust = 1.2,
+    size = 6) +
+  theme_bw() +
+  theme +
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98))
+
+
+c_and_n <- both_c + both_N 
+others <- iso_pairs_d13C + iso_pairs_d15N + both_cn
+nutrient_plots <- c_and_n / others
+nutrient_plots
+
+# 1450 x 800
+
+
 
 
 ############ latrines----
