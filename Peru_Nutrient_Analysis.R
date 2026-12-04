@@ -257,9 +257,9 @@ RGM_C_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'), mo
 LIA_C_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), mol_C=c(6805.8, 28181.8))
 
 both_c <- ggplot(nutrient, aes(x=Type, y=mol_C, color=Type, group=Type))+
-  geom_point(size=3)+
-  geom_point(data=RGM_C_mean, aes(x = Type, y = mol_C, color=Type), size=5, alpha=.5) +
-  geom_point(data=LIA_C_mean, aes(x = Type, y = mol_C, color=Type), size=5, alpha=.5) +
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
   stat_summary(aes(x=Type, y=mol_C), geom="errorbar", fun.data="mean_se",
                fun.args=list(mult=1), size=1, width=.4) +
   scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
@@ -283,7 +283,7 @@ both_c <- ggplot(nutrient, aes(x=Type, y=mol_C, color=Type, group=Type))+
   theme +
   theme(
     plot.tag = element_text(face = "bold", size = 18),
-    plot.tag.position = c(0.03, 0.98)) 
+    plot.tag.position = c(0.03, 0.98))  
 
 #mol_N
 RGM_N_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'), mol_N=c(21.37143, 1976.61429))
@@ -291,9 +291,9 @@ LIA_N_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), mol
 
 both_N <- nutrient[c(1:4,6:8,11:27),] %>% 
   ggplot(., aes(x=Type, y=mol_N, color=Type, group=Type))+
-    geom_point(size=3)+
-    geom_point(data=RGM_N_mean, aes(x = Type, y = mol_N, color=Type), size=5, alpha=.5) +
-    geom_point(data=LIA_N_mean, aes(x = Type, y = mol_N, color=Type), size=5, alpha=.5) +
+    geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+    geom_point(data=RGM_N_mean, aes(x = Type, y = mol_N, color=Type), size=7, alpha=1) +
+    geom_point(data=LIA_N_mean, aes(x = Type, y = mol_N, color=Type), size=7, alpha=1) +
     stat_summary(aes(x=Type, y=mol_N), geom="errorbar", fun.data="mean_se",
                  fun.args=list(mult=1), size=1, width=.4) +
   scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
@@ -323,9 +323,9 @@ RGM_CN_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'), C
 LIA_CN_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), CN_Ratio=c(mean(wide_LIA$CN_Ratio_control), mean(wide_LIA$CN_Ratio_latrine)))
 
 both_cn <- ggplot(nutrient, aes(x=Type, y=CN_Ratio, color=Type, group=Type))+
-  geom_point(size=3)+
-  geom_point(data=RGM_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=5, alpha=.5) +
-  geom_point(data=LIA_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=5, alpha=.5) +
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_CN_mean, aes(x = Type, y = CN_Ratio, color=Type), size=7, alpha=1) +
   stat_summary(aes(x=Type, y=CN_Ratio), geom="errorbar", fun.data="mean_se",
                fun.args=list(mult=1), size=1, width=.4) +
   scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
@@ -355,9 +355,9 @@ RGM_d15N_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'),
 LIA_d15N_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), d15N=c(mean(wide_LIA$d15N_control), mean(wide_LIA$d15N_latrine)))
 
 both_d15N <- ggplot(nutrient, aes(x=Type, y=d15N, color=Type, group=Type))+
-  geom_point(size=3)+
-  geom_point(data=RGM_d15N_mean, aes(x = Type, y = d15N, color=Type), size=5, alpha=.5) +
-  geom_point(data=LIA_d15N_mean, aes(x = Type, y = d15N, color=Type), size=5, alpha=.5) +
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_d15N_mean, aes(x = Type, y = d15N, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_d15N_mean, aes(x = Type, y = d15N, color=Type), size=7, alpha=1) +
   stat_summary(aes(x=Type, y=d15N), geom="errorbar", fun.data="mean_se",
                fun.args=list(mult=1), size=1, width=.4) +
   scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
@@ -387,9 +387,9 @@ RGM_d13C_mean<- data.frame(soilAge=c('rgm','rgm'), Type=c('control', 'latrine'),
 LIA_d13C_mean<-data.frame(soilAge=c('lia','lia'), Type=c('control', 'latrine'), d13C=c(mean(wide_LIA$d13C_control), mean(wide_LIA$d13C_latrine)))
 
 both_d13C <- ggplot(nutrient, aes(x=Type, y=d13C, color=Type, group=Type))+
-  geom_point(size=3)+
-  geom_point(data=RGM_d13C_mean, aes(x = Type, y = d13C, color=Type), size=5, alpha=.5) +
-  geom_point(data=LIA_d13C_mean, aes(x = Type, y = d13C, color=Type), size=5, alpha=.5) +
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_d13C_mean, aes(x = Type, y = d13C, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_d13C_mean, aes(x = Type, y = d13C, color=Type), size=7, alpha=1) +
   stat_summary(aes(x=Type, y=d13C), geom="errorbar", fun.data="mean_se",
                fun.args=list(mult=1), size=1, width=.4) +
   scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
@@ -424,13 +424,85 @@ both_c + both_N + both_d13C + both_d15N + both_cn
 
 c_and_n <- both_c + both_N 
 others <- both_d13C + both_d15N + both_cn
-nutrient_plots <- c_and_n / isotopes
+nutrient_plots <- c_and_n / others
 nutrient_plots
 # export 1600 x 1000
 
-#just c and n for graphical abstract - 800 x 1000
+#just c and n for graphical abstract - 1500 x 900
 both_c / both_N
 
+
+
+
+
+# summary table for reporting in discussion -------------------------------
+nutrient_summary <- function(data) {
+  data %>%
+    group_by(Type) %>%
+    summarise(
+      n = n(),
+      mean_N = mean(mol_N, na.rm = TRUE),
+      SE_N = sd(mol_N, na.rm = TRUE) / sqrt(sum(!is.na(mol_N))),
+      mean_C = mean(mol_C, na.rm = TRUE),
+      SE_C = sd(mol_C, na.rm = TRUE) / sqrt(sum(!is.na(mol_C))),
+      mean_CN = mean(CN_Ratio, na.rm = TRUE),
+      SE_CN = sd(CN_Ratio, na.rm = TRUE) / sqrt(sum(!is.na(CN_Ratio))),
+      mean_d15N = mean(d15N, na.rm = TRUE),
+      SE_d15N = sd(d15N, na.rm = TRUE) / sqrt(sum(!is.na(d15N))),
+      mean_d13C = mean(d13C, na.rm = TRUE),
+      SE_d13C = sd(d13C, na.rm = TRUE) / sqrt(sum(!is.na(d13C))),
+      .groups = "drop"
+    )
+}
+
+LIA_summary <- nutrient_summary(nut_LIA)
+RGM_summary <- nutrient_summary(nut_RGM)
+LIA_summary
+RGM_summary
+
+
+# plotting isotopes together sensu schmidt (2022) fig 4 ----------------------------------------------
+
+both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type))+
+  geom_point(size=7, alpha=1) +
+  scale_color_manual(values=c('cyan3','#9C6EB0'),
+                     labels=c("Reference", "Latrine"))+ 
+  theme_bw()+
+  scale_x_continuous() +
+  labs(
+    x = "𝝳13C",
+    y = "𝝳15N") +
+  facet_wrap(~soilAge, labeller = labeller(soilAge = c(
+    "rgm" = "RGM", "lia" = "LIA")))+
+  theme + 
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98), 
+    legend.position = "right", 
+    legend.title = element_blank(), 
+    legend.text = element_text(size = 14))
+
+both_isos <- ggplot(nutrient, aes(x=d13C, y=d15N, color=Type, shape=soilAge))+
+  geom_point(size=7, alpha=1) +
+  scale_color_manual(values=c('cyan3','#9C6EB0'),
+                     labels=c("Reference", "Latrine"))+ 
+  scale_shape_manual(values=c("rgm" = 16, "lia" = 15),
+                     labels=c("rgm" = "RGM", "lia" = "LIA"))+
+  theme_bw()+
+  scale_x_continuous() +
+  labs(
+    x = "𝝳13C",
+    y = "𝝳15N", 
+    color = "Substrate type", 
+    shape = "Substrate age") +
+  theme + 
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98), 
+    legend.position = "right", 
+    legend.title = element_text(face = "bold", size = 16),
+    legend.text = element_text(size = 14))
+both_isos
 
 
 ############ latrines----
