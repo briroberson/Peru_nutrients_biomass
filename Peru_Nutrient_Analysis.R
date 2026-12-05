@@ -472,8 +472,8 @@ both_isos <- ggplot(nutrient_plot, aes(x=d13C, y=d15N, color=Type))+
   theme_bw()+
   scale_x_continuous() +
   labs(
-    x = "𝝳13C",
-    y = "𝝳15N") +
+    x = "δ 13C",
+    y = "δ 15N") +
   facet_wrap(~soilAge, labeller = labeller(soilAge = c(
     "rgm" = "RGM", "lia" = "LIA")))+
   theme + 
@@ -493,8 +493,8 @@ both_isos <- ggplot(nutrient_plot, aes(x=d13C, y=d15N, color=Type, shape=soilAge
   theme_bw()+
   scale_x_continuous() +
   labs(
-    x = expression(bold(delta^{13}*C~("\u2030"))),
-    y = expression(bold(delta^{15}*N~("\u2030"))), 
+    x = expression(bold(δ^{13}*C~("\u2030"))),
+    y = expression(bold(δ^{15}*N~("\u2030"))), 
     color = "Substrate type", 
     shape = "Substrate age") +
   theme + 
@@ -542,7 +542,7 @@ iso_pairs_d13C <- ggplot(nutrient_plot, aes(x = Type, y = d13C,
     "latrine" = "Latrine")) +
   labs(
     x = NULL,
-    y = expression(bold(delta^{13}*C~("\u2030"))),
+    y = expression(bold(δ^{13}*C~("\u2030"))),
     tag = "(c)") +
   facet_wrap(~soilAge, labeller = labeller(soilAge = c(
     "rgm" = "RGM", "lia" = "LIA"))) +
@@ -593,7 +593,7 @@ iso_pairs_d15N <- ggplot(nutrient_plot, aes(x = Type, y = d15N,
     "latrine" = "Latrine")) +
   labs(
     x = NULL,
-    y = expression(bold(delta^{15}*N~("\u2030"))),
+    y = expression(bold(δ^{15}*N~("\u2030"))),
     tag = "(d)") +
   facet_wrap(~soilAge, labeller = labeller(soilAge = c(
     "rgm" = "RGM", "lia" = "LIA"))) +
