@@ -675,3 +675,69 @@ t.test(CN_Ratio~soilAge, data=nut_lat) #marginal?
 wilcox.test(mol_N~soilAge, data=nut_lat) 
 wilcox.test(mol_C~soilAge, data=nut_lat)
 #no difference 
+
+
+
+
+# for sicb ----------------------------------------------------------------
+
+
+ggplot(nutrient_plot, aes(x=Type, y=mol_C, color=Type, group=Type))+
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_C_mean, aes(x = Type, y = mol_C, color=Type), size=7, alpha=1) +
+  stat_summary(aes(x=Type, y=mol_C), geom="errorbar", fun.data="mean_se",
+               fun.args=list(mult=1), size=1, width=.4) +
+  scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
+  theme_bw()+
+  scale_x_discrete(labels = c(
+    "control" = "Reference",
+    "latrine" = "Latrine")) +
+ ggtitle("Carbon (µmol/g)") +
+  facet_wrap(~soilAge, labeller = labeller(soilAge = c(
+    "rgm" = "RGM", "lia" = "LIA"))) +
+  geom_text(
+    data = subset(sig_table, variable == "C"),
+    aes(x = 1.5, y = Inf, label = stars),
+    inherit.aes = FALSE,
+    vjust = 1.2,
+    size = 6) + 
+  labs( y = NULL, 
+        x = NULL) +
+  theme_bw() + 
+  theme +
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98)) + 
+  theme(plot.title = element_text(size = 16, hjust = 0.5, face = "bold"))
+
+
+nutrient[c(1:4,6:8,11:27),] %>% 
+  ggplot(., aes(x=Type, y=mol_N, color=Type, group=Type))+
+  geom_jitter(width=0.07, height=0, size=3, alpha=.4)+
+  geom_point(data=RGM_N_mean, aes(x = Type, y = mol_N, color=Type), size=7, alpha=1) +
+  geom_point(data=LIA_N_mean, aes(x = Type, y = mol_N, color=Type), size=7, alpha=1) +
+  stat_summary(aes(x=Type, y=mol_N), geom="errorbar", fun.data="mean_se",
+               fun.args=list(mult=1), size=1, width=.4) +
+  scale_color_manual(values=c('cyan3','#9C6EB0'))+ 
+  theme_bw()+
+  scale_x_discrete(labels = c(
+    "control" = "Reference",
+    "latrine" = "Latrine")) +
+  ggtitle("Nitrogen (µmol/g)") + 
+  labs( y = NULL, 
+        x = NULL) +
+  facet_wrap(~soilAge, labeller = labeller(soilAge = c(
+    "rgm" = "RGM", "lia" = "LIA")))+
+  geom_text(
+    data = subset(sig_table, variable == "N"),
+    aes(x = 1.5, y = Inf, label = stars),
+    inherit.aes = FALSE,
+    vjust = 1.2,
+    size = 6) + theme_bw() + 
+  theme +
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.tag.position = c(0.03, 0.98)) + 
+  theme(plot.title = element_text(size = 16, hjust = 0.5, face = "bold"))
+

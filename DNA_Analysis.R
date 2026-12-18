@@ -253,6 +253,43 @@ dna_and_nuts
 
 
 
+# plot for sicb -----------------------------------------------------------
+
+#new combined manuscript plot 
+
+
+
+dna_all %>%
+  filter(panel != "dry_RGM") %>%
+  ggplot(aes(treatment.x, DNA_ug_per_g)) +
+  geom_boxplot(aes(fill = treatment.x), outliers = FALSE) +
+  geom_point(aes(color = treatment.x), alpha = 0.5) +
+  labs(x = NULL, y = NULL) +
+  scale_fill_manual(
+    values = c("cyan3", "#9C6EB0"),
+    guide = "none") +
+  scale_color_manual(
+    values = c("black", "black")) +
+  scale_x_discrete(labels = c(
+    control = "Reference",
+    latrine = "Latrine")) +
+  facet_wrap(~panel, nrow = 1,
+              labeller = labeller(
+                panel = c(
+                lia = "Wet season LIA",
+                rgm = "Wet season RGM"))) +
+  geom_text(data = DNA_sig_table %>%
+              filter(panel != "dry_RGM"),
+            aes(x = 1.5, y = Inf, label = stars),
+            inherit.aes = FALSE,
+            vjust = 1.2,
+            size = 6) +
+  ggtitle("DNA (µg/g)") + 
+  theme_bw() + theme +
+  theme(
+    plot.tag = element_text(face = "bold", size = 18),
+    plot.title = element_text(face = "bold"),
+    plot.tag.position = c(0.02, 0.98)) 
 
 
 
